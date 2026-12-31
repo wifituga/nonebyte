@@ -3,6 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://wifituga.github.io; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Watuy: analizador forense de chats para Windows</title>
     <meta
       name="description"
@@ -37,9 +42,10 @@
 
     <link rel="preload" href="../assets/fonts/funnel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../assets/fonts/pixel.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=1" />
+    <link rel="stylesheet" href="../programas.css?v=1" />
+    <link rel="stylesheet" href="styles.css?v=2" />
     <script src="app.js?v=1" defer></script>
-    <script src="pixeles.js?v=1" defer></script>
+    <script src="../pixeles.js?v=1" defer></script>
   </head>
   <body>
     <a class="salto" href="#descarga">Saltar a la descarga</a>
