@@ -106,6 +106,8 @@ function rejilla(ancho, alto, dibuja) {
   dibuja(r);
   return { ancho, alto, pixeles: [...m.values()] };
 }
+const TORTUGA =
+  "M11 3h8v2h-8zM8 5h4v2H8zM18 5h4v2h-4zM6 7h3v2H6zM21 7h3v2h-3zM4 9h3v4H4zM23 9h3v4h-3zM12 7h6v2h-6zM10 9h3v2h-3zM17 9h3v2h-3zM8 11h3v4H8zM19 11h3v4h-3zM13 11h4v2h-4zM11 13h3v3h-3zM16 13h3v3h-3zM4 16h23v2H4zM1 13h2v1h2v3H3v-1H1zM25 13h3v1h1v3h-1v1h-4v-4h1zM7 18h5v2h-1v2H8v-2H6v-1h1zM19 18h5v4h-3v-2h-2zM27 14h1v1h-1z";
 const DIBUJOS = {
   chat: () =>
     rejilla(50, 30, (r) => {
@@ -143,7 +145,13 @@ const DIBUJOS = {
     const alto = Math.ceil((m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) * e) + 1;
     const d = g.getImageData(0, 0, w, h).data, pixeles = [];
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 115) pixeles.push([x, y, COLOR.ciruela]);
-    return { ancho: w, alto, pixeles };
+    // El logotipo, delante del nombre y apoyado en la misma línea.
+    const t = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    t.fill(new Path2D(TORTUGA), "evenodd");
+    const v = t.getImageData(0, 0, 30, 24).data, corre = 38, baja = Math.round(m.actualBoundingBoxAscent * e) - 21;
+    for (const p of pixeles) p[0] += corre;
+    for (let y = 0; y < 24; y++) for (let x = 0; x < 30; x++) if (v[(y * 30 + x) * 4 + 3] > 115) pixeles.push([x, y + baja, COLOR.ciruela]);
+    return { ancho: w + corre, alto, pixeles };
   },
 };
 
