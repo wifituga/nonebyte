@@ -10,9 +10,9 @@ const CONTROL = { 7: "Una campana", 8: "Retroceso", 9: "Una tabulación", 10: "U
 const SIGNOS = { 42: "Un asterisco", 64: "Una arroba", 46: "Un punto", 44: "Una coma", 63: "Un signo ?" };
 
 function significado(n) {
-  if (n === 0) return "Nada, y eso también es un dato";
+  if (n === 0) return "Nada (carácter nulo)";
   if (n === 255) return "Todo encendido";
-  if (n > 127) return "Depende del idioma";
+  if (n > 127) return "Depende de la codificación";
   const c = String.fromCharCode(n);
   if (/[a-z]/i.test(c)) return "La letra " + c;
   if (/\d/.test(c)) return "La cifra " + c;

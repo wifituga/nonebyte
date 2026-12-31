@@ -5,28 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com/repos/wifituga/watuy-downloads/ https://wifituga.github.io/watuy-downloads/watuy/; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com/repos/wifituga/watuy-downloads/ https://wifituga.github.io/watuy-downloads/watuy/; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>Watuy: analizador forense de chats para Windows</title>
-    <meta
-      name="description"
-      content="Descarga oficial de Watuy. Analiza chats de WhatsApp y Microsoft Teams sobre copias verificadas y genera informes reproducibles. Gratis durante su etapa de prueba, para uso no comercial."
-    />
+    <title>Watuy: análisis forense de chats de WhatsApp y Teams</title>
+    <meta name="description" content="Analiza extracciones de WhatsApp (iPhone y Android) y Microsoft Teams sobre copias verificadas. Para Windows, gratis para uso no comercial en su etapa de prueba." />
     <meta name="author" content="wifituga" />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#260b3a" />
     <link rel="canonical" href="https://nonebyte.com/watuy/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/watuy/assets/watuy-turtle.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/logo-180.png" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Watuy" />
-    <meta property="og:locale" content="es" />
-    <meta property="og:title" content="Watuy: analiza chats sin tocar la evidencia" />
-    <meta
-      property="og:description"
-      content="Analizador forense de mensajería para Windows, by wifituga."
-    />
+    <meta property="og:site_name" content="NoneByte" />
+    <meta property="og:locale" content="es_LA" />
+    <meta property="og:title" content="Watuy: análisis forense de chats de WhatsApp y Teams" />
+    <meta property="og:description" content="Abre extracciones de iPhone, Android y Teams, y trabaja sobre una copia. Para Windows." />
     <meta property="og:url" content="https://nonebyte.com/watuy/" />
     <meta
       property="og:image"
@@ -40,6 +36,54 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://nonebyte.com/watuy/#programa",
+            "name": "Watuy",
+            "url": "https://nonebyte.com/watuy/",
+            "description": "Analiza extracciones de WhatsApp (iPhone y Android) y Microsoft Teams sobre copias verificadas. Para Windows, gratis para uso no comercial en su etapa de prueba.",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Windows 10, Windows 11",
+            "inLanguage": "es",
+            "image": "https://nonebyte.com/watuy/assets/portada.png",
+            "downloadUrl": "https://github.com/wifituga/watuy-downloads/releases/latest",
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://nonebyte.com/#empresa",
+              "name": "NoneByte",
+              "url": "https://nonebyte.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://nonebyte.com/assets/logo.png",
+                "width": 512,
+                "height": 512
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "NoneByte",
+                "item": "https://nonebyte.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Watuy",
+                "item": "https://nonebyte.com/watuy/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="preload" href="/assets/fonts/funnel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/pixel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/programas.css?v=2" />
@@ -75,9 +119,9 @@
           <h1 id="titulo">Analiza chats sin tocar la <span class="px">evidencia</span></h1>
           <div>
           <p>
-            Watuy abre extracciones de WhatsApp y Microsoft Teams, trabaja sobre
-            copias verificadas y permite llegar desde cada mensaje hasta su
-            registro original.
+            Watuy es un programa de análisis forense para Windows. Abre extracciones
+            de WhatsApp y Microsoft Teams, y desde un mensaje puedes ir al registro
+            de la base de datos del que salió.
           </p>
           <div class="acciones">
             <a
@@ -190,10 +234,10 @@
 
       <section id="evidencia" class="banda lila" aria-labelledby="evidencia-t">
         <canvas class="borde" data-color="papel" aria-hidden="true"></canvas>
-        <h2 id="evidencia-t">El original nunca se abre</h2>
+        <h2 id="evidencia-t">El análisis se hace sobre una copia</h2>
         <p class="entrada">
-          Watuy solo lo lee para calcular su huella y copiarlo. Todo lo demás ocurre
-          sobre la copia de trabajo.
+          Del archivo original, Watuy solo calcula la huella y saca las copias.
+          Después trabaja con una de ellas.
         </p>
         <ol class="cadena">
           <li>
@@ -220,10 +264,11 @@
 
         <div class="registro">
           <div>
-            <h3>Cada acción deja constancia</h3>
+            <h3>Registro de auditoría</h3>
             <p>
-              El registro del caso solo crece. Cada línea lleva la huella de la
-              anterior, así que se puede seguir quién hizo qué y en qué orden.
+              Watuy anota quién hizo cada cosa y a qué hora. Las líneas llevan la
+              huella de la anterior, así que si alguien cambia una, la cadena deja
+              de coincidir.
             </p>
           </div>
           <div class="desplaza" tabindex="0" role="region" aria-label="Ejemplo del registro de auditoría">
@@ -243,27 +288,26 @@
 
       <section class="banda banda-lado papel" aria-labelledby="caso-t">
         <canvas class="borde" data-color="lila" aria-hidden="true"></canvas>
-        <h2 id="caso-t">Del primer chat al informe</h2>
+        <h2 id="caso-t">Cómo se trabaja un caso</h2>
         <dl class="tareas">
           <div>
             <dt>Revisar</dt>
             <dd>
-              Marca cada chat como revisado y ponle una etiqueta y una nota. El
-              avance queda a la vista, por fuente y por persona.
+              Marca cada chat como revisado y ponle una etiqueta y una nota. Watuy muestra cuánto falta por fuente y por persona.
             </dd>
           </div>
           <div>
             <dt>Buscar</dt>
             <dd>
-              Combina términos, guarda las listas en el caso y ordena los resultados
-              del más reciente al más antiguo, o al revés.
+              Combina términos y guarda las listas en el caso. Los resultados se
+              ordenan por fecha, en los dos sentidos.
             </dd>
           </div>
           <div>
             <dt>Señalar</dt>
             <dd>
-              Saltos en la numeración, indicios de revocación y fragmentos de texto
-              residual, cada uno con el lugar de donde sale.
+              Watuy marca los saltos en la numeración, los indicios de mensajes
+              eliminados y los restos de texto, y dice de dónde salen.
             </dd>
           </div>
           <div>
@@ -285,18 +329,17 @@
 
       <section id="ventajas" class="banda ventajas naranja" aria-labelledby="ventajas-t">
         <canvas class="borde" data-color="papel" aria-hidden="true"></canvas>
-        <h2 id="ventajas-t">Pensado para responder por cada dato</h2>
+        <h2 id="ventajas-t">Ventajas</h2>
         <ul>
           <li>
             <strong>Todo en tu equipo</strong> El caso se analiza sin conexión a
             internet y se queda en la carpeta que elijas.
           </li>
           <li>
-            <strong>Cada dato con su origen</strong> Cada mensaje, llamada o foto
-            indica de qué fuente salió.
+            <strong>La fuente a la vista</strong> Los mensajes, las llamadas y los archivos dicen de qué extracción salieron.
           </li>
           <li>
-            <strong>Resultados que se repiten</strong> El informe guarda la versión
+            <strong>Análisis repetible</strong> El informe guarda la versión
             de Watuy, el método y las huellas de lo que se analizó.
           </li>
           <li>
@@ -421,7 +464,8 @@
         </a>
         <p>© 2026 wifituga. Descargas oficiales de Watuy.</p>
         <nav aria-label="Enlaces del pie">
-          <a href="/#herramientas">Más herramientas</a>
+          <a href="/">Inicio</a>
+          <a href="/tachuy/">Tachuy</a>
           <button id="mover" type="button" hidden>Quitar movimiento</button>
         </nav>
       </div>

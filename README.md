@@ -20,6 +20,7 @@ Para cambiar algo:
 - Al tocar un `.css` o un `.js`, sube el número de `?v=` donde se enlaza, para que nadie vea la versión anterior.
 - Las páginas solo cargan archivos propios (`Content-Security-Policy`). Si algún día se usa otro servicio, hay que agregarlo ahí.
 - El movimiento está activo para todos. El botón «Quitar movimiento» del pie lo apaga en todas las páginas.
+- Si cambia el texto de una página, actualiza su fecha en `sitemap.xml`. `googlee107085352fef3e0.html` es la verificación de Google Search Console: no lo borres.
 - Los enlaces internos empiezan con `/`, para que funcionen igual desde cualquier dirección.
 
 Las páginas de los programas están en `watuy/` y `tachuy/`. No hay que editarlas al publicar una versión:

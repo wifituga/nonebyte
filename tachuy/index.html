@@ -5,28 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com/repos/wifituga/tachuy-downloads/; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com/repos/wifituga/tachuy-downloads/; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>Tachuy: analizador forense de la Papelera de reciclaje</title>
-    <meta
-      name="description"
-      content="Descarga oficial de Tachuy. Une los archivos $I y $R de la Papelera de reciclaje de Windows y muestra el nombre, la ruta original y la fecha de eliminación."
-    />
+    <title>Tachuy: análisis forense de la Papelera de reciclaje</title>
+    <meta name="description" content="Programa para Windows que lee los archivos $I, $R e INFO2 de la Papelera de reciclaje y muestra el nombre, la ruta original y la fecha de eliminación." />
     <meta name="author" content="wifituga" />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#c8b4ff" />
     <link rel="canonical" href="https://nonebyte.com/tachuy/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/tachuy/assets/tachuy-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/logo-180.png" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Tachuy" />
-    <meta property="og:locale" content="es" />
-    <meta property="og:title" content="Tachuy: lee lo que quedó en la Papelera" />
-    <meta
-      property="og:description"
-      content="Analizador forense de la Papelera de reciclaje de Windows, by wifituga."
-    />
+    <meta property="og:site_name" content="NoneByte" />
+    <meta property="og:locale" content="es_LA" />
+    <meta property="og:title" content="Tachuy: análisis forense de la Papelera de reciclaje" />
+    <meta property="og:description" content="Une los archivos $I y $R, y muestra qué se eliminó, de dónde y cuándo. Para Windows." />
     <meta property="og:url" content="https://nonebyte.com/tachuy/" />
     <meta
       property="og:image"
@@ -40,6 +36,54 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://nonebyte.com/tachuy/#programa",
+            "name": "Tachuy",
+            "url": "https://nonebyte.com/tachuy/",
+            "description": "Programa para Windows que lee los archivos $I, $R e INFO2 de la Papelera de reciclaje y muestra el nombre, la ruta original y la fecha de eliminación.",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Windows 10, Windows 11",
+            "inLanguage": "es",
+            "image": "https://nonebyte.com/tachuy/assets/portada.png",
+            "downloadUrl": "https://github.com/wifituga/tachuy-downloads/releases/latest",
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://nonebyte.com/#empresa",
+              "name": "NoneByte",
+              "url": "https://nonebyte.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://nonebyte.com/assets/logo.png",
+                "width": 512,
+                "height": 512
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "NoneByte",
+                "item": "https://nonebyte.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Tachuy",
+                "item": "https://nonebyte.com/tachuy/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="preload" href="/assets/fonts/funnel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/pixel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/programas.css?v=2" />
@@ -75,8 +119,9 @@
           <h1 id="titulo">Lee lo que quedó en la <span class="px">Papelera</span></h1>
           <div>
           <p>
-            Tachuy une cada archivo eliminado con el registro que dejó Windows y
-            muestra su nombre, su ruta original y cuándo se eliminó.
+            Tachuy es un programa de análisis forense de la Papelera de reciclaje.
+            Une el archivo eliminado con el registro que dejó Windows y muestra su
+            nombre, su ruta original y cuándo se eliminó.
           </p>
           <div class="acciones">
             <a
@@ -181,8 +226,7 @@
           <div>
             <dt>Bloqueos de Office</dt>
             <dd>
-              Los archivos temporales que Office crea al abrir un documento también se
-              reconocen por lo que son.
+              Los archivos temporales que Office crea al abrir un documento se identifican como tales.
             </dd>
           </div>
         </dl>
@@ -228,20 +272,20 @@
 
       <section id="trabajo" class="banda banda-lado papel" aria-labelledby="trabajo-t">
         <canvas class="borde" data-color="ciruela" aria-hidden="true"></canvas>
-        <h2 id="trabajo-t">De la carpeta al informe</h2>
+        <h2 id="trabajo-t">Cómo se usa</h2>
         <dl class="tareas">
           <div>
             <dt>Analizar</dt>
             <dd>
-              Elige una carpeta y Tachuy busca en todos sus niveles, con el avance a la
-              vista. Cada archivo recibe su huella SHA-256.
+              Elige una carpeta y Tachuy busca también en las que tiene dentro.
+              Calcula la huella SHA-256 de lo que encuentra y muestra el avance.
             </dd>
           </div>
           <div>
             <dt>Mirar</dt>
             <dd>
-              La vista simple muestra lo esencial. La avanzada añade la confianza, la
-              huella y el SID, y se cambia al instante, sin repetir el análisis.
+              La vista avanzada añade a la simple la confianza, la huella y el SID.
+              Puedes pasar de una a otra sin repetir el análisis.
             </dd>
           </div>
           <div>
@@ -363,7 +407,8 @@
         </a>
         <p>© 2026 wifituga. Descargas oficiales de Tachuy.</p>
         <nav aria-label="Enlaces del pie">
-          <a href="/#herramientas">Más herramientas</a>
+          <a href="/">Inicio</a>
+          <a href="/watuy/">Watuy</a>
           <button id="mover" type="button" hidden>Quitar movimiento</button>
         </nav>
       </div>

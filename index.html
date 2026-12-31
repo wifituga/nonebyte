@@ -5,29 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>NoneByte: cada bit significa algo</title>
-    <meta name="description" content="NoneByte hace herramientas que leen datos y explican lo que dicen. Conoce Watuy, para mensajería, y Tachuy, para la Papelera de reciclaje de Windows." />
+    <title>NoneByte: programas de informática forense para Windows</title>
+    <meta name="description" content="NoneByte desarrolla Watuy, para el análisis forense de chats de WhatsApp y Microsoft Teams, y Tachuy, que lee la Papelera de reciclaje de Windows." />
     <meta name="theme-color" content="#ff5226" />
     <link rel="canonical" href="https://nonebyte.com/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/assets/icono.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/logo-180.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="NoneByte" />
-    <meta property="og:locale" content="es" />
-    <meta property="og:title" content="Cada bit significa algo" />
-    <meta property="og:description" content="Herramientas que leen datos y explican lo que dicen." />
+    <meta property="og:locale" content="es_LA" />
+    <meta property="og:title" content="NoneByte: programas de informática forense" />
+    <meta property="og:description" content="Watuy analiza chats de WhatsApp y Microsoft Teams. Tachuy lee la Papelera de reciclaje de Windows." />
     <meta property="og:url" content="https://nonebyte.com/" />
     <meta property="og:image" content="https://nonebyte.com/assets/portada.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://nonebyte.com/#empresa",
+            "name": "NoneByte",
+            "url": "https://nonebyte.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://nonebyte.com/assets/logo.png",
+              "width": 512,
+              "height": 512
+            },
+            "description": "Programas de informática forense para Windows."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://nonebyte.com/#sitio",
+            "url": "https://nonebyte.com/",
+            "name": "NoneByte",
+            "inLanguage": "es",
+            "publisher": {
+              "@id": "https://nonebyte.com/#empresa"
+            }
+          }
+        ]
+      }
+    </script>
     <link rel="preload" href="/assets/fonts/funnel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/pixel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css?v=3" />
     <script src="/comun.js?v=1" defer></script>
-    <script src="/app.js?v=3" defer></script>
+    <script src="/app.js?v=4" defer></script>
   </head>
   <body>
     <a class="saltar" href="#inicio">Saltar al contenido</a>
@@ -45,8 +77,8 @@
         <div class="entrada">
           <h1 id="titulo">Cada <span class="px">bit</span> <br />significa algo</h1>
           <p>
-            Hacemos herramientas que leen datos y explican lo que dicen. Pulsa los bits:
-            el mismo byte cambia según quién lo lea.
+            Hacemos programas para Windows. Los dos primeros son de informática
+            forense. Pulsa los bits y mira qué letra forman.
           </p>
         </div>
 
@@ -74,8 +106,7 @@
       <section class="claro" aria-labelledby="significa">
         <canvas class="borde" data-color="naranja" aria-hidden="true"></canvas>
         <h2 id="significa" class="frase">
-          Los programas guardan <span class="px">números sueltos</span>. Nosotros
-          averiguamos qué querían decir.
+          Una fecha puede estar guardada como <span class="px">788918400</span>
         </h2>
         <table>
           <thead>
@@ -96,10 +127,11 @@
           <canvas class="dibujo" data-dibujo="chat" role="img" aria-label="Una conversación hecha de píxeles en la que falta un mensaje."></canvas>
           <div class="detalle">
             <h2 id="watuy">Watuy</h2>
-            <p class="grande">Lee aplicaciones de mensajería sin tocar la evidencia.</p>
+            <p class="grande">Analiza aplicaciones de mensajería sin tocar la evidencia.</p>
             <p>
-              Trabaja sobre copias verificadas y lleva desde cada mensaje hasta su
-              registro original. Genera informes que se pueden repetir.
+              Abre extracciones de WhatsApp y Microsoft Teams y trabaja sobre una
+              copia verificada. Desde un mensaje puedes ir al registro de la base de
+              datos del que salió.
             </p>
             <p>Para Windows 10 y 11 de 64 bits</p>
             <a class="boton" href="/watuy/">Conocer Watuy</a>
@@ -113,8 +145,8 @@
             <h2 id="tachuy">Tachuy</h2>
             <p class="grande">Lee lo que quedó en la Papelera de Windows.</p>
             <p>
-              Une cada archivo eliminado con el registro que dejó, y muestra su nombre,
-              su ruta original y cuándo se eliminó.
+              Une el archivo eliminado con el registro que dejó Windows. Así se sabe
+              cómo se llamaba, dónde estaba y cuándo se eliminó.
             </p>
             <p>Para Windows de 64 bits, sin instalación</p>
             <a class="boton" href="/tachuy/">Conocer Tachuy</a>
@@ -127,12 +159,11 @@
         <h2 id="nombre-t" class="frase">Sí, en inglés sería <span class="px">«no byte»</span>. Ya lo sabemos.</h2>
         <div class="columnas">
           <p>
-            Nos dio risa y se quedó. Además, un byte con todos sus bits en cero no está
-            vacío: alguien lo escribió así, y eso también es un dato.
+            Buscábamos un nombre con «bit» o «byte». Este salió mal escrito, nos dio
+            risa y compramos el dominio.
           </p>
           <p>
-            Somos tres ingenieros de sistemas. Hacemos tecnología para entender lo que
-            otros programas guardan sin explicar.
+            Somos tres ingenieros de sistemas. Por ahora hacemos Watuy y Tachuy.
           </p>
         </div>
       </section>
