@@ -6,19 +6,21 @@
     <meta name="robots" content="noindex" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Página no encontrada · NoneByte</title>
     <link rel="icon" href="/assets/icono.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/styles.css?v=1" />
+    <link rel="stylesheet" href="/styles.css?v=3" />
+    <script src="/404.js?v=1" defer></script>
+    <script src="/comun.js?v=1" defer></script>
   </head>
   <body>
     <main class="portada">
       <div class="cabecera"><a class="marca" href="/"><img src="/assets/tortuga.svg" alt="" width="40" height="32" /><span>None<span class="px">Byte</span></span></a></div>
       <div class="entrada">
         <h1>Aquí no hay <br />ni un <span class="px">bit</span></h1>
-        <p>Esta página no existe o cambió de lugar. <a href="/">Volver al inicio</a></p>
+        <p>Esta página no existe o cambió de lugar. <br /><a href="/">Volver al inicio</a>, <a href="/watuy/">ver Watuy</a> o <a href="/tachuy/">ver Tachuy</a>.</p>
       </div>
     </main>
   </body>

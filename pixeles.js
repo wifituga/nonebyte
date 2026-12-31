@@ -3,7 +3,7 @@
 (() => {
   const COLOR = { naranja: "#ff5226", ciruela: "#260b3a", lila: "#c8b4ff", papel: "#f3f0fa" };
   const FILAS = 6;
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  const quieto = document.documentElement.classList.contains("quieto");
   const azar = (n) => {
     const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
     return s - Math.floor(s);
@@ -17,7 +17,7 @@
     g.fillStyle = COLOR[c.dataset.color];
     g.fillRect(0, 0, w, Math.round(t));
     const y = c.getBoundingClientRect().top / innerHeight;
-    const lleno = quieto.matches ? 0.75 : Math.max(0.35, Math.min(1.15, 0.25 + y));
+    const lleno = quieto ? 0.75 : Math.max(0.35, Math.min(1.15, 0.25 + y));
     for (let f = 1; f < FILAS; f++)
       for (let x = 0; x * t < w; x++) {
         if (azar(x * 31 + f * 977) >= lleno * (1 - f / FILAS) ** 0.8) continue;

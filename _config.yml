@@ -1,0 +1,3 @@
+# Archivos del repositorio que no son parte de la página.
+exclude:
+  - README.md

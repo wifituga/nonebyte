@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com/repos/wifituga/tachuy-downloads/; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Tachuy: analizador forense de la Papelera de reciclaje</title>
@@ -17,7 +17,7 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#c8b4ff" />
     <link rel="canonical" href="https://nonebyte.com/tachuy/" />
-    <link rel="icon" href="assets/tachuy-mark.svg" type="image/svg+xml" />
+    <link rel="icon" href="/tachuy/assets/tachuy-mark.svg" type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Tachuy" />
@@ -40,21 +40,26 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preload" href="../assets/fonts/funnel.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="../assets/fonts/pixel.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../programas.css?v=1" />
-    <link rel="stylesheet" href="styles.css?v=2" />
-    <script src="app.js?v=1" defer></script>
-    <script src="../pixeles.js?v=1" defer></script>
+    <link rel="preload" href="/assets/fonts/funnel.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/pixel.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/programas.css?v=2" />
+    <link rel="stylesheet" href="/tachuy/styles.css?v=2" />
+    <script src="/comun.js?v=1" defer></script>
+    <script src="/tachuy/app.js?v=2" defer></script>
+    <script src="/pixeles.js?v=2" defer></script>
   </head>
   <body>
     <a class="salto" href="#descarga">Saltar a la descarga</a>
 
     <header class="cabecera lila">
-      <a class="marca" href="#inicio">
-        <img src="assets/tachuy-mark.svg" alt="" width="34" height="34" />
-        <span>Tachuy</span>
-      </a>
+      <div class="ruta">
+        <a class="marca" href="/" aria-label="NoneByte, volver al inicio">
+          <img src="/assets/tortuga.svg" alt="" width="40" height="32" />
+          <span>None<span class="px">Byte</span></span>
+        </a>
+        <span aria-hidden="true">/</span>
+        <a class="aqui" href="#inicio">Tachuy</a>
+      </div>
       <nav aria-label="Principal">
         <a href="#lee">Qué lee</a>
         <a href="#uniones">Cómo une</a>
@@ -352,14 +357,14 @@
     <footer class="pie naranja">
       <canvas class="borde" data-color="ciruela" aria-hidden="true"></canvas>
       <div class="pie-linea">
-        <a class="marca" href="../">
-          <img src="assets/tortuga.svg" alt="" width="40" height="32" />
+        <a class="marca" href="/">
+          <img src="/tachuy/assets/tortuga.svg" alt="" width="40" height="32" />
           <span>None<span class="px">Byte</span></span>
         </a>
         <p>© 2026 wifituga. Descargas oficiales de Tachuy.</p>
         <nav aria-label="Enlaces del pie">
-          <a href="../">Más herramientas</a>
-          <a href="https://github.com/wifituga/tachuy-downloads/releases">GitHub</a>
+          <a href="/#herramientas">Más herramientas</a>
+          <button id="mover" type="button" hidden>Quitar movimiento</button>
         </nav>
       </div>
     </footer>

@@ -3,7 +3,8 @@
 // notas y el comprobador de instaladores.
 (() => {
   const REPO = "wifituga/watuy-downloads";
-  const BASE = `https://github.com/${REPO}/releases/download/`;
+  // Solo se aceptan instaladores de este repositorio, con esta forma exacta de dirección.
+  const INSTALADOR = /^https:\/\/github\.com\/wifituga\/watuy-downloads\/releases\/download\/v\d+\.\d+\.\d+\/Watuy_[\w.-]+\.(exe|msi)$/;
   const DATOS = "https://wifituga.github.io/watuy-downloads/";
   const CACHE = "watuy-publicaciones";
   const $ = (s) => document.querySelector(s);
@@ -35,7 +36,7 @@
 
   // --- Publicaciones ---
   const enlazar = (tipo, url) => {
-    if (!url?.startsWith(BASE)) return;
+    if (!INSTALADOR.test(url)) return;
     for (const a of todos(`[data-enlace="${tipo}"]`)) a.href = url;
   };
   const mostrarVersion = (version, publicada) => {

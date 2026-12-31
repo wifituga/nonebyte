@@ -2,21 +2,7 @@
 const COLOR = { naranja: "#ff5226", ciruela: "#260b3a", lila: "#c8b4ff", papel: "#f3f0fa" };
 const $ = (s) => document.querySelector(s);
 
-// Se respeta a quien pide menos movimiento, pero puede activarlo aquí.
-const menos = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let elegido = null;
-try { elegido = localStorage.getItem("mueve"); } catch {}
-const quieto = { matches: menos && elegido !== "1" };
-document.documentElement.classList.toggle("mueve", !quieto.matches);
-if (menos) {
-  const b = $("#mover");
-  b.hidden = false;
-  b.textContent = quieto.matches ? "Activar movimiento" : "Quitar movimiento";
-  b.addEventListener("click", () => {
-    try { localStorage.setItem("mueve", quieto.matches ? "1" : "0"); } catch {}
-    location.reload();
-  });
-}
+const quieto = document.documentElement.classList.contains("quieto");
 
 /* ---- El byte de la portada ---- */
 const bits = [...document.querySelectorAll(".byte button")];
@@ -52,7 +38,7 @@ bits.forEach((b, i) =>
   }),
 );
 // Deletrea el nombre una vez y termina en cero.
-if (quieto.matches) pintar(0);
+if (quieto) pintar(0);
 else {
   const nombre = [..."NoneByte"].map((c) => c.charCodeAt(0)).concat(0);
   const paso = () => {
@@ -91,7 +77,7 @@ function franja(c) {
   g.fillRect(0, 0, w, junta(t));
   // Al bajar por la página, la franja se va vaciando.
   const y = c.getBoundingClientRect().top / innerHeight;
-  const lleno = quieto.matches ? 0.75 : Math.max(0.35, Math.min(1.15, 0.25 + y));
+  const lleno = quieto ? 0.75 : Math.max(0.35, Math.min(1.15, 0.25 + y));
   for (let f = 1; f < filas; f++)
     for (let x = 0; x * t < w; x++)
       if (azar(x * 31 + f * 977) < lleno * (1 - f / filas) ** 0.8) g.fillRect(junta(x * t), junta(f * t), junta((x + 1) * t) - junta(x * t), junta((f + 1) * t) - junta(f * t));
@@ -160,11 +146,11 @@ class Dibujo {
     this.c = c;
     Object.assign(this, DIBUJOS[c.dataset.dibujo]());
     if (c.classList.contains("letrero")) c.style.aspectRatio = this.ancho / this.alto;
-    this.p = quieto.matches ? 1 : 0;
+    this.p = quieto ? 1 : 0;
     this.raton = null;
     this.fuerza = 0;
     this.pinta();
-    if (quieto.matches) return;
+    if (quieto) return;
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); this.entrando = true; this.corre(); } }, { threshold: 0.25 }).observe(c);
     c.addEventListener("pointermove", (e) => {
       const b = c.getBoundingClientRect();
