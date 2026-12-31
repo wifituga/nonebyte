@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NoneByte: cada bit significa algo</title>
+    <meta name="description" content="NoneByte hace herramientas que leen datos y explican lo que dicen. Conoce Watuy, para mensajería, y Tachuy, para la Papelera de reciclaje de Windows." />
+    <meta name="theme-color" content="#ff5226" />
+    <link rel="canonical" href="https://nonebyte.com/" />
+    <link rel="icon" href="assets/icono.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NoneByte" />
+    <meta property="og:locale" content="es" />
+    <meta property="og:title" content="Cada bit significa algo" />
+    <meta property="og:description" content="Herramientas que leen datos y explican lo que dicen." />
+    <meta property="og:url" content="https://nonebyte.com/" />
+    <meta property="og:image" content="https://nonebyte.com/assets/portada.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="assets/fonts/funnel.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/pixel.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=1" />
+    <script src="app.js?v=1" defer></script>
+  </head>
+  <body>
+    <a class="saltar" href="#inicio">Saltar al contenido</a>
+
+    <main id="inicio">
+      <section class="portada" aria-labelledby="titulo">
+        <header class="cabecera">
+          <a class="marca" href="#inicio">None<span class="px">Byte</span></a>
+          <nav aria-label="Principal">
+            <a href="#herramientas">Herramientas</a>
+            <a href="#nombre">El nombre</a>
+            <button id="mover" type="button" hidden>Activar movimiento</button>
+          </nav>
+        </header>
+
+        <div class="entrada">
+          <h1 id="titulo">Cada <span class="px">bit</span> <br />significa algo</h1>
+          <p>
+            Hacemos herramientas que leen datos y explican lo que dicen. Pulsa los bits:
+            el mismo byte cambia según quién lo lea.
+          </p>
+        </div>
+
+        <div class="byte" role="group" aria-label="Un byte. Pulsa cada bit para encenderlo o apagarlo.">
+          <button type="button" aria-pressed="false" aria-label="Bit de valor 128"><b>0</b><i>128</i></button>
+          <button type="button" aria-pressed="true" aria-label="Bit de valor 64"><b>1</b><i>64</i></button>
+          <button type="button" aria-pressed="false" aria-label="Bit de valor 32"><b>0</b><i>32</i></button>
+          <button type="button" aria-pressed="false" aria-label="Bit de valor 16"><b>0</b><i>16</i></button>
+          <button type="button" aria-pressed="true" aria-label="Bit de valor 8"><b>1</b><i>8</i></button>
+          <button type="button" aria-pressed="true" aria-label="Bit de valor 4"><b>1</b><i>4</i></button>
+          <button type="button" aria-pressed="true" aria-label="Bit de valor 2"><b>1</b><i>2</i></button>
+          <button type="button" aria-pressed="false" aria-label="Bit de valor 1"><b>0</b><i>1</i></button>
+        </div>
+
+        <div class="lectura">
+          <dl>
+            <div><dt>Número</dt><dd id="numero">78</dd></div>
+            <div><dt>Hexadecimal</dt><dd id="hexa">4E</dd></div>
+            <div class="ancha"><dt>Texto</dt><dd id="texto">La letra N</dd></div>
+          </dl>
+        </div>
+        <p id="aviso" class="solo-lector" role="status"></p>
+      </section>
+
+      <section class="claro" aria-labelledby="significa">
+        <canvas class="borde" data-color="naranja" aria-hidden="true"></canvas>
+        <h2 id="significa" class="frase">
+          Los programas guardan <span class="px">números sueltos</span>. Nosotros
+          averiguamos qué querían decir.
+        </h2>
+        <table>
+          <thead>
+            <tr><th scope="col">Lo que está guardado</th><th scope="col">Lo que significa</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>788918400</td><td>1 de enero de 2026 <small>Segundos desde 2001, como cuenta Apple</small></td></tr>
+            <tr><td>FF D8 FF</td><td>Aquí empieza una foto <small>La firma de un archivo JPEG</small></td></tr>
+            <tr><td>43, 46</td><td>Faltan dos registros <small>Una numeración que debería ser seguida</small></td></tr>
+            <tr><td>$IA3F9K2.docx</td><td>Un documento eliminado <small>La mitad que guarda su ruta original</small></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div id="herramientas">
+        <section class="herramienta ciruela" aria-labelledby="watuy">
+          <canvas class="borde" data-color="papel" aria-hidden="true"></canvas>
+          <canvas class="dibujo" data-dibujo="chat" role="img" aria-label="Una conversación hecha de píxeles en la que falta un mensaje."></canvas>
+          <div class="detalle">
+            <h2 id="watuy">Watuy</h2>
+            <p class="grande">Lee aplicaciones de mensajería sin tocar la evidencia.</p>
+            <p>
+              Trabaja sobre copias verificadas y lleva desde cada mensaje hasta su
+              registro original. Genera informes que se pueden repetir.
+            </p>
+            <p>Para Windows 10 y 11 de 64 bits</p>
+            <a class="boton" href="https://wifituga.github.io/watuy-downloads/">Conocer Watuy</a>
+          </div>
+        </section>
+
+        <section class="herramienta lila" aria-labelledby="tachuy">
+          <canvas class="borde" data-color="ciruela" aria-hidden="true"></canvas>
+          <canvas class="dibujo" data-dibujo="tacho" role="img" aria-label="Una papelera hecha de píxeles con dos hojas que salen de ella."></canvas>
+          <div class="detalle">
+            <h2 id="tachuy">Tachuy</h2>
+            <p class="grande">Lee lo que quedó en la Papelera de Windows.</p>
+            <p>
+              Une cada archivo eliminado con el registro que dejó, y muestra su nombre,
+              su ruta original y cuándo se eliminó.
+            </p>
+            <p>Para Windows de 64 bits, sin instalación</p>
+            <a class="boton" href="https://wifituga.github.io/tachuy-downloads/">Conocer Tachuy</a>
+          </div>
+        </section>
+      </div>
+
+      <section id="nombre" class="claro nombre" aria-labelledby="nombre-t">
+        <canvas class="borde" data-color="lila" aria-hidden="true"></canvas>
+        <h2 id="nombre-t" class="frase">Sí, en inglés sería <span class="px">«no byte»</span>. Ya lo sabemos.</h2>
+        <div class="columnas">
+          <p>
+            Nos dio risa y se quedó. Además, un byte con todos sus bits en cero no está
+            vacío: alguien lo escribió así, y eso también es un dato.
+          </p>
+          <p>
+            Somos tres ingenieros de sistemas. Hacemos tecnología para entender lo que
+            otros programas guardan sin explicar.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <canvas class="borde" data-color="papel" aria-hidden="true"></canvas>
+      <canvas class="letrero" data-dibujo="nombre" role="img" aria-label="NoneByte"></canvas>
+      <div class="pie-linea">
+        <p>© 2026 NoneByte</p>
+        <nav aria-label="Enlaces del pie">
+          <a href="https://wifituga.github.io/watuy-downloads/">Watuy</a>
+          <a href="https://wifituga.github.io/tachuy-downloads/">Tachuy</a>
+          <a href="https://github.com/wifituga">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

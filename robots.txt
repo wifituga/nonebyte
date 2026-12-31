@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nonebyte.com/sitemap.xml
