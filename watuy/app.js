@@ -128,7 +128,7 @@
         resaltar();
       }
       for (const [tipo, origen, formato] of [
-        ["exe", windows, "Instalador EXE, "],
+        ["exe", windows, "Instalador EXE de "],
         ["msi", windows, " de "],
         ["dmg", actual.mac, "Imagen de disco DMG, "],
         ["deb", actual.linux, "Paquete DEB, "],

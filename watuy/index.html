@@ -87,9 +87,9 @@
     <link rel="preload" href="/assets/fonts/funnel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/pixel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/programas.css?v=2" />
-    <link rel="stylesheet" href="/watuy/styles.css?v=6" />
+    <link rel="stylesheet" href="/watuy/styles.css?v=7" />
     <script src="/comun.js?v=1" defer></script>
-    <script src="/watuy/app.js?v=6" defer></script>
+    <script src="/watuy/app.js?v=7" defer></script>
     <script src="/pixeles.js?v=2" defer></script>
   </head>
   <body>
@@ -117,8 +117,7 @@
       <section class="portada ciruela" aria-labelledby="titulo">
         <div class="portada-texto">
           <h1 id="titulo">Analiza chats sin tocar la <span class="px">evidencia</span></h1>
-          <div>
-          <p>
+          <p class="intro">
             Watuy es un programa de análisis forense para Windows y Mac. Abre extracciones de
             WhatsApp y Microsoft Teams, y desde un mensaje puedes ir al registro de la base de
             datos del que salió.
@@ -141,7 +140,6 @@
             Gratis durante su <a href="#prueba">etapa de prueba</a>, para uso no comercial.
             <a href="#descarga">Requisitos e instalación</a>
           </p>
-          </div>
         </div>
 
         <figure class="cotejo">
@@ -380,10 +378,9 @@
             <p>Windows 10 y 11 de 64 bits. Avisa cuando hay una versión nueva.</p>
             <a class="boton" data-sistema="windows" data-enlace="exe" href="https://github.com/wifituga/watuy-downloads/releases/latest">Descargar EXE</a>
             <div class="peso">
-              <p data-peso="exe">Instalador EXE</p>
               <p>
-                También en <a data-enlace="msi" href="https://github.com/wifituga/watuy-downloads/releases/latest">paquete MSI</a><span data-peso="msi"></span>,
-                para instalarlo en varios equipos.
+                <span data-peso="exe">Instalador EXE</span>, o
+                <a data-enlace="msi" href="https://github.com/wifituga/watuy-downloads/releases/latest">paquete MSI</a><span data-peso="msi"></span>
               </p>
             </div>
             <div class="mas">
@@ -400,6 +397,9 @@
                 </p>
                 <p>
                   Usa Microsoft Edge WebView2, ya incluido en Windows 11 y en Windows 10 actualizado.
+                </p>
+                <p>
+                  El paquete MSI sirve para instalarlo en varios equipos con políticas de grupo o MDM.
                 </p>
               </details>
               <details class="huellas" hidden>
