@@ -4,10 +4,10 @@
 (() => {
   const REPO = "wifituga/watuy-downloads";
   // Solo se aceptan instaladores de este repositorio, con esta forma exacta de dirección.
-  // Las de Mac van en una publicación aparte, con «mac-» delante de la versión.
-  const INSTALADOR = /^https:\/\/github\.com\/wifituga\/watuy-downloads\/releases\/download\/(v\d+\.\d+\.\d+\/Watuy_[\w.-]+\.(exe|msi)|mac-v\d+\.\d+\.\d+\/Watuy_[\w.-]+\.dmg)$/;
+  // Las de Mac y Linux van en publicaciones aparte, con «mac-» o «linux-» delante de la versión.
+  const INSTALADOR = /^https:\/\/github\.com\/wifituga\/watuy-downloads\/releases\/download\/(v\d+\.\d+\.\d+\/Watuy_[\w.-]+\.(exe|msi)|mac-v\d+\.\d+\.\d+\/Watuy_[\w.-]+\.dmg|linux-v\d+\.\d+\.\d+\/Watuy_[\w.-]+\.deb)$/;
   const DATOS = "https://wifituga.github.io/watuy-downloads/";
-  const CACHE = "watuy-publicaciones-2";
+  const CACHE = "watuy-publicaciones-3";
   const $ = (s) => document.querySelector(s);
   const todos = (s) => document.querySelectorAll(s);
 
@@ -34,6 +34,16 @@
     for (const f of todos(".fila")) f.setAttribute("aria-pressed", String(f === fila));
     explica.textContent = fila.dataset.nota;
   });
+
+  // --- El botón naranja es el del sistema de quien visita; por defecto, Windows ---
+  const agente = navigator.userAgent;
+  const movil = /Android|iPhone|iPad/.test(agente) || (/Mac/.test(agente) && navigator.maxTouchPoints > 1);
+  const propio = movil ? "windows" : /Mac/.test(agente) ? "mac" : /Linux|X11/.test(agente) ? "linux" : "windows";
+  const resaltar = () => {
+    const visible = $(`.sistemas [data-sistema="${propio}"]`).hidden ? "windows" : propio;
+    for (const a of todos("a[data-sistema]")) a.classList.toggle("boton-claro", a.dataset.sistema !== visible);
+  };
+  resaltar();
 
   // --- Publicaciones ---
   const enlazar = (tipo, url) => {
@@ -87,8 +97,8 @@
     const lista = (await r.json())
       .filter((x) => !x.draft && !x.prerelease)
       .map((x) => ({
-        version: String(x.tag_name).replace(/^(mac-)?v/, ""),
-        mac: /^mac-v/.test(x.tag_name),
+        version: String(x.tag_name).replace(/^(mac-|linux-)?v/, ""),
+        sistema: /^(mac|linux)-v/.exec(x.tag_name)?.[1] ?? "windows",
         fecha: x.published_at,
         assets: x.assets.map(({ name, size, digest, browser_download_url }) => ({
           name, size, digest, url: browser_download_url,
@@ -102,29 +112,38 @@
 
   const publicaciones = Promise.all([manifiesto, leerPublicaciones().catch(() => [])]).then(
     ([m, lista]) => {
-      const deWindows = lista.filter((x) => !x.mac);
-      const actual = deWindows.find((x) => x.version === m?.version) ?? deWindows[0];
-      const mac = lista.filter((x) => x.mac).sort((a, b) => orden(b) - orden(a))[0];
-      if (actual) mostrarVersion(actual.version, actual.fecha);
-      if (mac) {
-        $("[data-version-mac]").textContent = mac.version;
-        $("#fecha-mac").textContent = `Publicada el ${fecha(mac.fecha)}`;
+      const de = (sistema) => lista.filter((x) => x.sistema === sistema);
+      const ultima = (sistema) => de(sistema).sort((a, b) => orden(b) - orden(a))[0];
+      const windows = de("windows").find((x) => x.version === m?.version) ?? de("windows")[0];
+      const actual = { windows, mac: ultima("mac"), linux: ultima("linux") };
+      if (windows) mostrarVersion(windows.version, windows.fecha);
+      for (const sistema of ["mac", "linux"]) {
+        if (!actual[sistema]) continue;
+        $(`[data-version-${sistema}]`).textContent = actual[sistema].version;
+        $(`#fecha-${sistema}`).textContent = `Publicada el ${fecha(actual[sistema].fecha)}`;
       }
-      for (const [tipo, origen, equipo] of [
-        ["exe", actual, "Windows de 64 bits"],
-        ["msi", actual, "Windows de 64 bits"],
-        ["dmg", mac, "Mac con procesador de Apple"],
+      // Linux solo se ofrece cuando hay una publicación «linux-v…».
+      if (paquete(actual.linux, ".deb")) {
+        for (const el of todos('[data-solo="linux"], a[data-sistema="linux"]')) el.hidden = false;
+        resaltar();
+      }
+      for (const [tipo, origen, formato] of [
+        ["exe", windows, "Instalador EXE, "],
+        ["msi", windows, " de "],
+        ["dmg", actual.mac, "Imagen de disco DMG, "],
+        ["deb", actual.linux, "Paquete DEB, "],
       ]) {
         const asset = paquete(origen, `.${tipo}`);
         if (!asset) continue;
         enlazar(tipo, asset.url);
-        $(`[data-peso="${tipo}"]`).textContent = `${equipo}, ${megas(asset.size)}`;
+        $(`[data-peso="${tipo}"]`).textContent = formato + megas(asset.size);
         if (!sha(asset)) continue;
         const caja = $(`[data-huella="${tipo}"]`);
         caja.querySelector("code").textContent = sha(asset);
         caja.hidden = false;
+        caja.closest("details").hidden = false;
       }
-      return { lista, actual, mac };
+      return { lista, actual };
     },
   );
 
@@ -151,20 +170,20 @@
   };
   const comprobar = async (archivo) => {
     if (!archivo) return;
-    if (!/\.(exe|msi|dmg)$/i.test(archivo.name) || archivo.size > 3e8)
-      return decir("ojo", "Ese archivo no parece un instalador de Watuy", "Elige el EXE, el MSI o el DMG que descargaste.");
+    if (!/\.(exe|msi|dmg|deb)$/i.test(archivo.name) || archivo.size > 3e8)
+      return decir("ojo", "Ese archivo no parece un instalador de Watuy", "Elige el instalador que descargaste de esta página.");
     decir("", "Calculando la huella…");
     try {
       const suma = await crypto.subtle.digest("SHA-256", await archivo.arrayBuffer());
       const huella = [...new Uint8Array(suma)].map((b) => b.toString(16).padStart(2, "0")).join("");
-      const { lista, actual, mac } = await publicaciones;
+      const { lista, actual } = await publicaciones;
       if (!lista.length)
         return decir("ojo", "No se pudo consultar GitHub para comparar", `La huella de tu archivo es ${huella}. Compárala con el archivo .sha256 de la publicación.`);
       const origen = lista.find((x) => x.assets.some((a) => sha(a) === huella));
       if (!origen)
         return decir("mal", "No coincide con ningún instalador publicado", `No lo ejecutes. Bórralo y descárgalo otra vez desde esta página. Su huella es ${huella}.`);
       const formato = archivo.name.split(".").pop().toUpperCase();
-      const reciente = origen.mac ? mac : actual;
+      const reciente = actual[origen.sistema];
       if (origen.version === reciente.version)
         return decir("bien", `Es el ${formato} original de Watuy ${origen.version}`, "La huella SHA-256 coincide con la publicada.");
       decir("ojo", `Es el ${formato} original de Watuy ${origen.version}, una versión anterior`, `La más reciente es la ${reciente.version}.`);
@@ -191,7 +210,7 @@
   // --- Novedades: títulos, listas y negritas de las notas publicadas ---
   const conNegritas = (el, texto) => {
     texto.split(/\*\*(.+?)\*\*/).forEach((parte, i) => {
-      const limpio = parte.replaceAll("`", "");
+      const limpio = parte.replaceAll("`", "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
       if (limpio) el.append(i % 2 ? crear("strong", limpio) : limpio);
     });
     return el;
@@ -200,8 +219,20 @@
     const destino = document.createDocumentFragment();
     let bloque = destino;
     let lista = null;
+    let anterior = false;
+    // Las notas pueden traer también las de versiones anteriores: cada una va plegada.
     for (const linea of texto.split(/\r?\n/).map((l) => l.trim())) {
-      if (!linea || linea.startsWith("# ")) {
+      if (!linea) {
+        lista = null;
+      } else if (linea.startsWith("# ")) {
+        lista = null;
+        if (!destino.childNodes.length) continue;
+        anterior = true;
+        bloque = crear("details");
+        bloque.append(crear("summary", linea.slice(2)));
+        destino.append(bloque);
+      } else if (anterior && linea.startsWith("## ")) {
+        bloque.append(crear("h3", linea.slice(3)));
         lista = null;
       } else if (linea.startsWith("## ")) {
         bloque = crear("details");

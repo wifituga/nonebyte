@@ -87,9 +87,9 @@
     <link rel="preload" href="/assets/fonts/funnel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/pixel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/programas.css?v=2" />
-    <link rel="stylesheet" href="/watuy/styles.css?v=3" />
+    <link rel="stylesheet" href="/watuy/styles.css?v=5" />
     <script src="/comun.js?v=1" defer></script>
-    <script src="/watuy/app.js?v=3" defer></script>
+    <script src="/watuy/app.js?v=5" defer></script>
     <script src="/pixeles.js?v=2" defer></script>
   </head>
   <body>
@@ -119,29 +119,27 @@
           <h1 id="titulo">Analiza chats sin tocar la <span class="px">evidencia</span></h1>
           <div>
           <p>
-            Watuy es un programa de análisis forense para Windows y Mac. Abre extracciones
-            de WhatsApp y Microsoft Teams, y desde un mensaje puedes ir al registro
-            de la base de datos del que salió.
+            Watuy es un programa de análisis forense para Windows y Mac. Abre extracciones de
+            WhatsApp y Microsoft Teams, y desde un mensaje puedes ir al registro de la base de
+            datos del que salió.
           </p>
-          <div class="acciones">
-            <a
-              class="boton"
-              data-enlace="exe"
-              href="https://github.com/wifituga/watuy-downloads/releases/latest"
-              ><svg class="sello" viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h4v4H0zM5 0h4v4H5zM0 5h4v4H0zM5 5h4v4H5z"/></svg>Descargar para Windows</a
-            >
-            <a
-              class="boton boton-claro"
-              data-enlace="dmg"
-              href="https://github.com/wifituga/watuy-downloads/releases"
-              ><svg class="sello" viewBox="0 0 9 10" aria-hidden="true"><path d="M6 0h2v1H6zM5 1h2v1H5zM1 3h3v1H1zM5 3h3v1H5zM0 4h8v1H0zM0 5h7v1H0zM0 6h7v1H0zM0 7h8v1H0zM1 8h7v1H1zM2 9h2v1H2zM5 9h2v1H5z"/></svg>Descargar para Mac</a
-            >
-            <a class="enlace" href="#verificar">Verificar un instalador</a>
+          <div class="bajar">
+            <p id="bajar-t">Descargar para</p>
+            <div class="sistemas" role="group" aria-labelledby="bajar-t">
+              <a class="boton" data-sistema="windows" data-enlace="exe" aria-label="Descargar para Windows" href="https://github.com/wifituga/watuy-downloads/releases/latest"
+                ><svg class="sello" viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h4v4H0zM5 0h4v4H5zM0 5h4v4H0zM5 5h4v4H5z"/></svg>Windows</a
+              >
+              <a class="boton boton-claro" data-sistema="mac" data-enlace="dmg" aria-label="Descargar para Mac" href="https://github.com/wifituga/watuy-downloads/releases"
+                ><svg class="sello" viewBox="0 0 9 10" aria-hidden="true"><path d="M6 0h2v1H6zM5 1h2v1H5zM1 3h3v1H1zM5 3h3v1H5zM0 4h8v1H0zM0 5h7v1H0zM0 6h7v1H0zM0 7h8v1H0zM1 8h7v1H1zM2 9h2v1H2zM5 9h2v1H5z"/></svg>Mac</a
+              >
+              <a class="boton boton-claro" data-sistema="linux" hidden data-enlace="deb" aria-label="Descargar para Linux" href="https://github.com/wifituga/watuy-downloads/releases"
+                ><svg class="sello" viewBox="0 0 9 8" aria-hidden="true"><path d="M0 0h2v2H0zM2 2h2v2H2zM0 4h2v2H0zM5 6h4v2H5z"/></svg>Linux</a
+              >
+            </div>
           </div>
           <p class="nota">
-            Para Windows 10 y 11 de 64 bits, y Mac con procesador de Apple y macOS
-            15.4 o posterior. Gratis durante su <a href="#prueba">etapa de prueba</a>,
-            para uso no comercial.
+            Gratis durante su <a href="#prueba">etapa de prueba</a>, para uso no comercial.
+            <a href="#descarga">Requisitos e instalación</a>
           </p>
           </div>
         </div>
@@ -372,70 +370,105 @@
           </p>
         </div>
 
-        <div class="sistema">
-          <h3><svg class="sello" viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h4v4H0zM5 0h4v4H5zM0 5h4v4H0zM5 5h4v4H5z"/></svg>Windows <span data-version></span></h3>
-          <p id="fecha">Última versión publicada</p>
-        </div>
         <div class="paquetes">
-          <article>
-            <h4>Instalador EXE</h4>
-            <p>El recomendado. Crea los accesos directos y avisa cuando hay una versión nueva.</p>
-            <a
-              class="boton"
-              data-enlace="exe"
-              href="https://github.com/wifituga/watuy-downloads/releases/latest"
-              >Descargar EXE</a
-            >
-            <p class="peso" data-peso="exe">Windows de 64 bits</p>
-            <div class="huella" data-huella="exe" hidden>
-              <span>SHA-256</span><code></code>
-              <button type="button" class="copiar">Copiar</button>
+          <article id="windows" aria-labelledby="windows-t">
+            <div>
+              <h3 id="windows-t"><svg class="sello" viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h4v4H0zM5 0h4v4H5zM0 5h4v4H0zM5 5h4v4H5z"/></svg>Windows <span data-version></span></h3>
+              <p class="fecha" id="fecha">Última versión publicada</p>
+            </div>
+            <p>Windows 10 y 11 de 64 bits. Avisa cuando hay una versión nueva.</p>
+            <a class="boton" data-sistema="windows" data-enlace="exe" href="https://github.com/wifituga/watuy-downloads/releases/latest">Descargar EXE</a>
+            <div class="peso">
+              <p data-peso="exe">Instalador EXE</p>
+              <p>
+                También en <a data-enlace="msi" href="https://github.com/wifituga/watuy-downloads/releases/latest">paquete MSI</a><span data-peso="msi"></span>,
+                para instalarlo en varios equipos.
+              </p>
+            </div>
+            <div class="mas">
+              <details>
+                <summary>Cómo abrirlo la primera vez</summary>
+                <p>
+                  Windows puede mostrar «Windows protegió su PC», porque el instalador es de un
+                  editor sin firma de código. <a href="#verificar">Comprueba el archivo</a> y, si
+                  coincide, pulsa <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.
+                </p>
+                <p>
+                  Las actualizaciones automáticas sí van firmadas, y Watuy lo comprueba antes de
+                  instalarlas.
+                </p>
+                <p>
+                  Usa Microsoft Edge WebView2, ya incluido en Windows 11 y en Windows 10 actualizado.
+                </p>
+              </details>
+              <details class="huellas" hidden>
+                <summary>Huella SHA-256</summary>
+              <div class="huella" data-huella="exe" hidden>
+                <span>EXE</span><code></code>
+                <button type="button" class="copiar" aria-label="Copiar la huella del EXE">Copiar</button>
+              </div>
+              <div class="huella" data-huella="msi" hidden>
+                <span>MSI</span><code></code>
+                <button type="button" class="copiar" aria-label="Copiar la huella del MSI">Copiar</button>
+              </div>
+              </details>
             </div>
           </article>
-          <article>
-            <h4>Paquete MSI</h4>
-            <p>Para instalarlo en varios equipos con políticas de grupo o MDM.</p>
-            <a
-              class="boton boton-claro"
-              data-enlace="msi"
-              href="https://github.com/wifituga/watuy-downloads/releases/latest"
-              >Descargar MSI</a
-            >
-            <p class="peso" data-peso="msi">Windows de 64 bits</p>
-            <div class="huella" data-huella="msi" hidden>
-              <span>SHA-256</span><code></code>
-              <button type="button" class="copiar">Copiar</button>
+          <article id="mac" aria-labelledby="mac-t">
+            <div>
+              <h3 id="mac-t"><svg class="sello" viewBox="0 0 9 10" aria-hidden="true"><path d="M6 0h2v1H6zM5 1h2v1H5zM1 3h3v1H1zM5 3h3v1H5zM0 4h8v1H0zM0 5h7v1H0zM0 6h7v1H0zM0 7h8v1H0zM1 8h7v1H1zM2 9h2v1H2zM5 9h2v1H5z"/></svg>Mac <span data-version-mac></span></h3>
+              <p class="fecha" id="fecha-mac">Última versión publicada</p>
+            </div>
+            <p>Procesador de Apple (M1 o posterior) y macOS 15.4 o posterior. Las versiones nuevas se descargan aquí.</p>
+            <a class="boton boton-claro" data-sistema="mac" data-enlace="dmg" href="https://github.com/wifituga/watuy-downloads/releases">Descargar DMG</a>
+            <div class="peso">
+              <p data-peso="dmg">Imagen de disco DMG</p>
+            </div>
+            <div class="mas">
+              <details>
+                <summary>Cómo instalarlo y abrirlo</summary>
+                <p>
+                  Abre el DMG y arrastra Watuy a Aplicaciones. La primera vez, macOS lo bloquea
+                  porque no lleva la firma de un desarrollador registrado en Apple.
+                </p>
+                <p>
+                  Para abrirlo, ve a <b>Ajustes del Sistema</b>, <b>Privacidad y seguridad</b>, y
+                  pulsa <b>Abrir igualmente</b>.
+                </p>
+              </details>
+              <details class="huellas" hidden>
+                <summary>Huella SHA-256</summary>
+              <div class="huella" data-huella="dmg" hidden>
+                <span>DMG</span><code></code>
+                <button type="button" class="copiar" aria-label="Copiar la huella del DMG">Copiar</button>
+              </div>
+              </details>
             </div>
           </article>
-        </div>
-
-        <div id="mac" class="sistema">
-          <h3><svg class="sello" viewBox="0 0 9 10" aria-hidden="true"><path d="M6 0h2v1H6zM5 1h2v1H5zM1 3h3v1H1zM5 3h3v1H5zM0 4h8v1H0zM0 5h7v1H0zM0 6h7v1H0zM0 7h8v1H0zM1 8h7v1H1zM2 9h2v1H2zM5 9h2v1H5z"/></svg>Mac <span data-version-mac></span></h3>
-          <p id="fecha-mac">Última versión publicada</p>
-        </div>
-        <div class="paquetes">
-          <article>
-            <h4>Imagen de disco DMG</h4>
-            <p>
-              Para Mac con procesador de Apple (M1 o posterior) y macOS 15.4 o posterior.
-              Por ahora no se actualiza solo: las versiones nuevas se descargan aquí.
-            </p>
-            <p class="pasos">
-              Abre el DMG y arrastra Watuy a Aplicaciones. La primera vez, macOS lo
-              bloquea porque no lleva la firma de un desarrollador registrado en Apple.
-              Para abrirlo, ve a <b>Ajustes del Sistema</b>,
-              <b>Privacidad y seguridad</b>, y pulsa <b>Abrir igualmente</b>.
-            </p>
-            <a
-              class="boton"
-              data-enlace="dmg"
-              href="https://github.com/wifituga/watuy-downloads/releases"
-              >Descargar DMG</a
-            >
-            <p class="peso" data-peso="dmg">Mac con procesador de Apple</p>
-            <div class="huella" data-huella="dmg" hidden>
-              <span>SHA-256</span><code></code>
-              <button type="button" class="copiar">Copiar</button>
+          <article id="linux" data-solo="linux" hidden aria-labelledby="linux-t">
+            <div>
+              <h3 id="linux-t"><svg class="sello" viewBox="0 0 9 8" aria-hidden="true"><path d="M0 0h2v2H0zM2 2h2v2H2zM0 4h2v2H0zM5 6h4v2H5z"/></svg>Linux <span data-version-linux></span></h3>
+              <p class="fecha" id="fecha-linux">Última versión publicada</p>
+            </div>
+            <p>Ubuntu 22.04 o posterior, Debian 12 o posterior y Kali, de 64 bits. Las versiones nuevas se descargan aquí.</p>
+            <a class="boton boton-claro" data-sistema="linux" data-enlace="deb" href="https://github.com/wifituga/watuy-downloads/releases">Descargar DEB</a>
+            <div class="peso">
+              <p data-peso="deb">Paquete DEB</p>
+            </div>
+            <div class="mas">
+              <details>
+                <summary>Cómo instalarlo</summary>
+                <p>Abre una terminal en la carpeta de la descarga y escribe:</p>
+                <pre tabindex="0"><code>sudo apt install ./Watuy_*.deb</code></pre>
+                <p>También instala los componentes que Watuy usa para reproducir audios y videos.</p>
+              </details>
+              <details class="huellas" hidden>
+                <summary>Huella SHA-256</summary>
+              <div class="huella" data-huella="deb" hidden>
+                <span>DEB</span><code></code>
+                <button type="button" class="copiar" aria-label="Copiar la huella del DEB">Copiar</button>
+              </div>
+              </details>
             </div>
           </article>
         </div>
@@ -444,26 +477,21 @@
           <div>
             <h3>Comprueba que es el auténtico</h3>
             <p>
-              Al abrir el instalador, Windows puede mostrar «Windows protegió su PC»
-              porque es de un editor sin firma de código. Comprueba antes el archivo
-              aquí.
-            </p>
-            <p>
-              Si coincide, pulsa <b>Más información</b> y luego
-              <b>Ejecutar de todas formas</b>. Las actualizaciones automáticas sí van
-              firmadas, y Watuy lo comprueba antes de instalarlas.
+              Elige el archivo que descargaste. La página calcula su huella y la compara con la
+              publicada.
             </p>
             <details>
-              <summary>Hacerlo con PowerShell</summary>
+              <summary>Hacerlo con la terminal</summary>
+              <p>Windows, en PowerShell</p>
               <pre tabindex="0"><code id="orden">Get-FileHash .\Watuy_*_x64-setup.exe</code></pre>
-            </details>
-            <details>
-              <summary>Hacerlo con Terminal, en un Mac</summary>
+              <p>Mac</p>
               <pre tabindex="0"><code>shasum -a 256 ~/Downloads/Watuy_*.dmg</code></pre>
+              <p data-solo="linux" hidden>Linux</p>
+              <pre data-solo="linux" hidden tabindex="0"><code>sha256sum ./Watuy_*.deb</code></pre>
             </details>
           </div>
           <div id="zona" class="zona">
-            <input id="archivo" type="file" accept=".exe,.msi,.dmg" />
+            <input id="archivo" type="file" accept=".exe,.msi,.dmg,.deb" />
             <label for="archivo">
               <strong>Elige el instalador descargado</strong>
               <span>o suéltalo aquí. Se comprueba en tu navegador, sin subirlo.</span>
@@ -473,9 +501,8 @@
         </div>
 
         <p class="licencia">
-          En Windows requiere Microsoft Edge WebView2, ya incluido en Windows 11 y en
-          Windows 10 actualizado. Modificar Watuy, redistribuirlo o usarlo para prestar
-          servicios comerciales requiere autorización escrita de wifituga.
+          Modificar Watuy, redistribuirlo o usarlo para prestar servicios comerciales requiere
+          autorización escrita de wifituga.
         </p>
       </section>
 

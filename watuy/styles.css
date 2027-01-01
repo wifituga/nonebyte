@@ -59,18 +59,29 @@ td.h1, td.h2 { padding-left: 6px; }
 .prueba { margin-top: 28px; padding: 18px 24px 22px; background: var(--lila); color: var(--ciruela); scroll-margin-top: 90px; }
 .prueba p { max-width: 62em; margin-top: 4px; }
 
-/* Un bloque por sistema, con su sello de píxeles */
-.sello { flex: none; height: 0.95em; margin-right: 0.5em; fill: currentColor; shape-rendering: crispEdges; }
-.sistema { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; margin-top: clamp(36px, 4vw, 56px); scroll-margin-top: 90px; }
-.sistema h3 { display: flex; align-items: center; gap: 0.25em; font-size: clamp(1.8rem, 3vw, 2.3rem); }
-.sistema .sello { height: 0.8em; margin-right: 0.25em; }
-.sistema + .paquetes { margin-top: 16px; }
-.portada .acciones .boton { min-width: 17.5rem; }
-.paquetes h4 { margin: 0; font-size: 1.6rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
-.paquetes h4 + p { flex: 1; margin: 6px 0 20px; }
-.paquetes .pasos { max-width: 52em; margin: -8px 0 20px; }
-.pasos b { color: var(--papel); }
-.paquetes article:only-child { grid-column: 1 / -1; }
+/* Los sistemas: una fila en la portada y una columna por sistema en la descarga */
+.sello { flex: none; height: 0.95em; fill: currentColor; shape-rendering: crispEdges; }
+.bajar { margin-top: 20px; }
+.sistemas { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 8px; margin-top: 8px; }
+.sistemas .boton { flex-direction: column; gap: 7px; min-height: 78px; padding: 10px 8px; line-height: 1.2; }
+.sistemas .sello { height: 22px; }
+[hidden] { display: none !important; }
+
+.paquetes { grid-template: repeat(5, auto) / none; grid-auto-columns: 1fr; grid-auto-flow: column; }
+.paquetes article { display: grid; grid-row: span 5; grid-template-rows: subgrid; gap: 0; align-items: start; scroll-margin-top: 90px; }
+.paquetes h3 { display: flex; align-items: center; gap: 0.3em; }
+.paquetes h3 + .fecha { margin: 2px 0 0; font-size: 1rem; }
+.paquetes article > p { margin: 14px 0 20px; }
+.paquetes article > .boton { justify-self: stretch; }
+.peso p + p { margin-top: 4px; }
+.mas { align-self: stretch; justify-self: stretch; margin-top: 18px; }
+.mas details { border-top: var(--raya); }
+.mas summary { width: auto; margin: 0; padding: 11px 0; }
+.mas details > p { padding-bottom: 12px; }
+.mas details > pre { margin-bottom: 12px; }
+.mas b { color: var(--papel); }
+.mas .huella { margin: 0 0 14px; padding: 0; border: 0; }
+.verificar details p { margin-top: 12px; }
 
 /* Novedades */
 .versiones { margin-top: 12px; }
@@ -82,11 +93,18 @@ td.h1, td.h2 { padding-left: 6px; }
 .notas summary { width: auto; margin: 0; padding: 12px 0; font-size: 1.2rem; letter-spacing: -0.02em; }
 .notas ul, .notas details p { padding: 0 0 18px 22px; }
 .notas li + li { margin-top: 8px; }
+.notas h3 { padding: 4px 0 8px; font-size: 1.1rem; }
 
 @media (max-width: 1000px) {
   .cadena { grid-template-columns: 1fr 1fr; row-gap: 20px; }
   .cadena li:nth-child(3)::before { display: none; }
   .registro { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .paquetes { grid-template: none / 1fr; grid-auto-flow: row; }
+  .paquetes article { display: block; }
+  .paquetes article > .boton { display: flex; }
+  .paquetes article + article { border-left: 0; border-top: var(--raya); }
 }
 @media (max-width: 760px) {
   /* El registro pasa debajo de cada mensaje */
