@@ -59,6 +59,19 @@ td.h1, td.h2 { padding-left: 6px; }
 .prueba { margin-top: 28px; padding: 18px 24px 22px; background: var(--lila); color: var(--ciruela); scroll-margin-top: 90px; }
 .prueba p { max-width: 62em; margin-top: 4px; }
 
+/* Un bloque por sistema, con su sello de píxeles */
+.sello { flex: none; height: 0.95em; margin-right: 0.5em; fill: currentColor; shape-rendering: crispEdges; }
+.sistema { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; margin-top: clamp(36px, 4vw, 56px); scroll-margin-top: 90px; }
+.sistema h3 { display: flex; align-items: center; gap: 0.25em; font-size: clamp(1.8rem, 3vw, 2.3rem); }
+.sistema .sello { height: 0.8em; margin-right: 0.25em; }
+.sistema + .paquetes { margin-top: 16px; }
+.portada .acciones .boton { min-width: 17.5rem; }
+.paquetes h4 { margin: 0; font-size: 1.6rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+.paquetes h4 + p { flex: 1; margin: 6px 0 20px; }
+.paquetes .pasos { max-width: 52em; margin: -8px 0 20px; }
+.pasos b { color: var(--papel); }
+.paquetes article:only-child { grid-column: 1 / -1; }
+
 /* Novedades */
 .versiones { margin-top: 12px; }
 .notas .resumen { font-size: 1.2rem; line-height: 1.4; }

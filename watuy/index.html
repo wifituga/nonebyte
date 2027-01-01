@@ -9,7 +9,7 @@
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Watuy: análisis forense de chats de WhatsApp y Teams</title>
-    <meta name="description" content="Analiza extracciones de WhatsApp (iPhone y Android) y Microsoft Teams sobre copias verificadas. Para Windows, gratis para uso no comercial en su etapa de prueba." />
+    <meta name="description" content="Analiza extracciones de WhatsApp (iPhone y Android) y Microsoft Teams sobre copias verificadas. Para Windows y Mac, gratis para uso no comercial en su etapa de prueba." />
     <meta name="author" content="wifituga" />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#260b3a" />
@@ -22,7 +22,7 @@
     <meta property="og:site_name" content="NoneByte" />
     <meta property="og:locale" content="es_LA" />
     <meta property="og:title" content="Watuy: análisis forense de chats de WhatsApp y Teams" />
-    <meta property="og:description" content="Abre extracciones de iPhone, Android y Teams, y trabaja sobre una copia. Para Windows." />
+    <meta property="og:description" content="Abre extracciones de iPhone, Android y Teams, y trabaja sobre una copia. Para Windows y Mac." />
     <meta property="og:url" content="https://nonebyte.com/watuy/" />
     <meta
       property="og:image"
@@ -45,9 +45,9 @@
             "@id": "https://nonebyte.com/watuy/#programa",
             "name": "Watuy",
             "url": "https://nonebyte.com/watuy/",
-            "description": "Analiza extracciones de WhatsApp (iPhone y Android) y Microsoft Teams sobre copias verificadas. Para Windows, gratis para uso no comercial en su etapa de prueba.",
+            "description": "Analiza extracciones de WhatsApp (iPhone y Android) y Microsoft Teams sobre copias verificadas. Para Windows y Mac, gratis para uso no comercial en su etapa de prueba.",
             "applicationCategory": "SecurityApplication",
-            "operatingSystem": "Windows 10, Windows 11",
+            "operatingSystem": "Windows 10, Windows 11, macOS 15.4 o posterior",
             "inLanguage": "es",
             "image": "https://nonebyte.com/watuy/assets/portada.png",
             "downloadUrl": "https://github.com/wifituga/watuy-downloads/releases/latest",
@@ -87,9 +87,9 @@
     <link rel="preload" href="/assets/fonts/funnel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/pixel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/programas.css?v=2" />
-    <link rel="stylesheet" href="/watuy/styles.css?v=2" />
+    <link rel="stylesheet" href="/watuy/styles.css?v=3" />
     <script src="/comun.js?v=1" defer></script>
-    <script src="/watuy/app.js?v=2" defer></script>
+    <script src="/watuy/app.js?v=3" defer></script>
     <script src="/pixeles.js?v=2" defer></script>
   </head>
   <body>
@@ -119,7 +119,7 @@
           <h1 id="titulo">Analiza chats sin tocar la <span class="px">evidencia</span></h1>
           <div>
           <p>
-            Watuy es un programa de análisis forense para Windows. Abre extracciones
+            Watuy es un programa de análisis forense para Windows y Mac. Abre extracciones
             de WhatsApp y Microsoft Teams, y desde un mensaje puedes ir al registro
             de la base de datos del que salió.
           </p>
@@ -128,13 +128,20 @@
               class="boton"
               data-enlace="exe"
               href="https://github.com/wifituga/watuy-downloads/releases/latest"
-              >Descargar Watuy <span data-version></span></a
+              ><svg class="sello" viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h4v4H0zM5 0h4v4H5zM0 5h4v4H0zM5 5h4v4H5z"/></svg>Descargar para Windows</a
+            >
+            <a
+              class="boton boton-claro"
+              data-enlace="dmg"
+              href="https://github.com/wifituga/watuy-downloads/releases"
+              ><svg class="sello" viewBox="0 0 9 10" aria-hidden="true"><path d="M6 0h2v1H6zM5 1h2v1H5zM1 3h3v1H1zM5 3h3v1H5zM0 4h8v1H0zM0 5h7v1H0zM0 6h7v1H0zM0 7h8v1H0zM1 8h7v1H1zM2 9h2v1H2zM5 9h2v1H5z"/></svg>Descargar para Mac</a
             >
             <a class="enlace" href="#verificar">Verificar un instalador</a>
           </div>
           <p class="nota">
-            Para Windows 10 y 11 de 64 bits. Gratis durante su
-            <a href="#prueba">etapa de prueba</a>, para uso no comercial.
+            Para Windows 10 y 11 de 64 bits, y Mac con procesador de Apple y macOS
+            15.4 o posterior. Gratis durante su <a href="#prueba">etapa de prueba</a>,
+            para uso no comercial.
           </p>
           </div>
         </div>
@@ -352,8 +359,7 @@
       <section id="descarga" class="banda descarga ciruela" aria-labelledby="descarga-t">
         <canvas class="borde" data-color="naranja" aria-hidden="true"></canvas>
         <div class="descarga-cabeza">
-          <h2 id="descarga-t">Descargar Watuy <span data-version></span></h2>
-          <p id="fecha">Última versión publicada</p>
+          <h2 id="descarga-t">Descargar Watuy</h2>
         </div>
 
         <div id="prueba" class="prueba">
@@ -366,9 +372,13 @@
           </p>
         </div>
 
+        <div class="sistema">
+          <h3><svg class="sello" viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h4v4H0zM5 0h4v4H5zM0 5h4v4H0zM5 5h4v4H5z"/></svg>Windows <span data-version></span></h3>
+          <p id="fecha">Última versión publicada</p>
+        </div>
         <div class="paquetes">
           <article>
-            <h3>Instalador EXE</h3>
+            <h4>Instalador EXE</h4>
             <p>El recomendado. Crea los accesos directos y avisa cuando hay una versión nueva.</p>
             <a
               class="boton"
@@ -383,7 +393,7 @@
             </div>
           </article>
           <article>
-            <h3>Paquete MSI</h3>
+            <h4>Paquete MSI</h4>
             <p>Para instalarlo en varios equipos con políticas de grupo o MDM.</p>
             <a
               class="boton boton-claro"
@@ -393,6 +403,37 @@
             >
             <p class="peso" data-peso="msi">Windows de 64 bits</p>
             <div class="huella" data-huella="msi" hidden>
+              <span>SHA-256</span><code></code>
+              <button type="button" class="copiar">Copiar</button>
+            </div>
+          </article>
+        </div>
+
+        <div id="mac" class="sistema">
+          <h3><svg class="sello" viewBox="0 0 9 10" aria-hidden="true"><path d="M6 0h2v1H6zM5 1h2v1H5zM1 3h3v1H1zM5 3h3v1H5zM0 4h8v1H0zM0 5h7v1H0zM0 6h7v1H0zM0 7h8v1H0zM1 8h7v1H1zM2 9h2v1H2zM5 9h2v1H5z"/></svg>Mac <span data-version-mac></span></h3>
+          <p id="fecha-mac">Última versión publicada</p>
+        </div>
+        <div class="paquetes">
+          <article>
+            <h4>Imagen de disco DMG</h4>
+            <p>
+              Para Mac con procesador de Apple (M1 o posterior) y macOS 15.4 o posterior.
+              Por ahora no se actualiza solo: las versiones nuevas se descargan aquí.
+            </p>
+            <p class="pasos">
+              Abre el DMG y arrastra Watuy a Aplicaciones. La primera vez, macOS lo
+              bloquea porque no lleva la firma de un desarrollador registrado en Apple.
+              Para abrirlo, ve a <b>Ajustes del Sistema</b>,
+              <b>Privacidad y seguridad</b>, y pulsa <b>Abrir igualmente</b>.
+            </p>
+            <a
+              class="boton"
+              data-enlace="dmg"
+              href="https://github.com/wifituga/watuy-downloads/releases"
+              >Descargar DMG</a
+            >
+            <p class="peso" data-peso="dmg">Mac con procesador de Apple</p>
+            <div class="huella" data-huella="dmg" hidden>
               <span>SHA-256</span><code></code>
               <button type="button" class="copiar">Copiar</button>
             </div>
@@ -416,9 +457,13 @@
               <summary>Hacerlo con PowerShell</summary>
               <pre tabindex="0"><code id="orden">Get-FileHash .\Watuy_*_x64-setup.exe</code></pre>
             </details>
+            <details>
+              <summary>Hacerlo con Terminal, en un Mac</summary>
+              <pre tabindex="0"><code>shasum -a 256 ~/Downloads/Watuy_*.dmg</code></pre>
+            </details>
           </div>
           <div id="zona" class="zona">
-            <input id="archivo" type="file" accept=".exe,.msi" />
+            <input id="archivo" type="file" accept=".exe,.msi,.dmg" />
             <label for="archivo">
               <strong>Elige el instalador descargado</strong>
               <span>o suéltalo aquí. Se comprueba en tu navegador, sin subirlo.</span>
@@ -428,8 +473,8 @@
         </div>
 
         <p class="licencia">
-          Requiere Microsoft Edge WebView2, ya incluido en Windows 11 y en Windows 10
-          actualizado. Modificar Watuy, redistribuirlo o usarlo para prestar
+          En Windows requiere Microsoft Edge WebView2, ya incluido en Windows 11 y en
+          Windows 10 actualizado. Modificar Watuy, redistribuirlo o usarlo para prestar
           servicios comerciales requiere autorización escrita de wifituga.
         </p>
       </section>

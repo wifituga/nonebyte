@@ -4,9 +4,10 @@
 (() => {
   const REPO = "wifituga/watuy-downloads";
   // Solo se aceptan instaladores de este repositorio, con esta forma exacta de dirección.
-  const INSTALADOR = /^https:\/\/github\.com\/wifituga\/watuy-downloads\/releases\/download\/v\d+\.\d+\.\d+\/Watuy_[\w.-]+\.(exe|msi)$/;
+  // Las de Mac van en una publicación aparte, con «mac-» delante de la versión.
+  const INSTALADOR = /^https:\/\/github\.com\/wifituga\/watuy-downloads\/releases\/download\/(v\d+\.\d+\.\d+\/Watuy_[\w.-]+\.(exe|msi)|mac-v\d+\.\d+\.\d+\/Watuy_[\w.-]+\.dmg)$/;
   const DATOS = "https://wifituga.github.io/watuy-downloads/";
-  const CACHE = "watuy-publicaciones";
+  const CACHE = "watuy-publicaciones-2";
   const $ = (s) => document.querySelector(s);
   const todos = (s) => document.querySelectorAll(s);
 
@@ -86,7 +87,8 @@
     const lista = (await r.json())
       .filter((x) => !x.draft && !x.prerelease)
       .map((x) => ({
-        version: String(x.tag_name).replace(/^v/, ""),
+        version: String(x.tag_name).replace(/^(mac-)?v/, ""),
+        mac: /^mac-v/.test(x.tag_name),
         fecha: x.published_at,
         assets: x.assets.map(({ name, size, digest, browser_download_url }) => ({
           name, size, digest, url: browser_download_url,
@@ -100,20 +102,29 @@
 
   const publicaciones = Promise.all([manifiesto, leerPublicaciones().catch(() => [])]).then(
     ([m, lista]) => {
-      const actual = lista.find((x) => x.version === m?.version) ?? lista[0];
-      if (!actual) return { lista, actual: null };
-      mostrarVersion(actual.version, actual.fecha);
-      for (const tipo of ["exe", "msi"]) {
-        const asset = paquete(actual, `.${tipo}`);
+      const deWindows = lista.filter((x) => !x.mac);
+      const actual = deWindows.find((x) => x.version === m?.version) ?? deWindows[0];
+      const mac = lista.filter((x) => x.mac).sort((a, b) => orden(b) - orden(a))[0];
+      if (actual) mostrarVersion(actual.version, actual.fecha);
+      if (mac) {
+        $("[data-version-mac]").textContent = mac.version;
+        $("#fecha-mac").textContent = `Publicada el ${fecha(mac.fecha)}`;
+      }
+      for (const [tipo, origen, equipo] of [
+        ["exe", actual, "Windows de 64 bits"],
+        ["msi", actual, "Windows de 64 bits"],
+        ["dmg", mac, "Mac con procesador de Apple"],
+      ]) {
+        const asset = paquete(origen, `.${tipo}`);
         if (!asset) continue;
         enlazar(tipo, asset.url);
-        $(`[data-peso="${tipo}"]`).textContent = `Windows de 64 bits, ${megas(asset.size)}`;
+        $(`[data-peso="${tipo}"]`).textContent = `${equipo}, ${megas(asset.size)}`;
         if (!sha(asset)) continue;
         const caja = $(`[data-huella="${tipo}"]`);
         caja.querySelector("code").textContent = sha(asset);
         caja.hidden = false;
       }
-      return { lista, actual };
+      return { lista, actual, mac };
     },
   );
 
@@ -125,7 +136,7 @@
         boton.textContent = "Copiada";
       } catch {
         getSelection().selectAllChildren(codigo);
-        boton.textContent = "Usa Ctrl + C";
+        boton.textContent = /Mac/.test(navigator.userAgent) ? "Usa ⌘C" : "Usa Ctrl + C";
       }
       setTimeout(() => (boton.textContent = "Copiar"), 2000);
     });
@@ -140,24 +151,25 @@
   };
   const comprobar = async (archivo) => {
     if (!archivo) return;
-    if (!/\.(exe|msi)$/i.test(archivo.name) || archivo.size > 3e8)
-      return decir("ojo", "Ese archivo no parece un instalador de Watuy", "Elige el EXE o el MSI que descargaste.");
+    if (!/\.(exe|msi|dmg)$/i.test(archivo.name) || archivo.size > 3e8)
+      return decir("ojo", "Ese archivo no parece un instalador de Watuy", "Elige el EXE, el MSI o el DMG que descargaste.");
     decir("", "Calculando la huella…");
     try {
       const suma = await crypto.subtle.digest("SHA-256", await archivo.arrayBuffer());
       const huella = [...new Uint8Array(suma)].map((b) => b.toString(16).padStart(2, "0")).join("");
-      const { lista, actual } = await publicaciones;
+      const { lista, actual, mac } = await publicaciones;
       if (!lista.length)
         return decir("ojo", "No se pudo consultar GitHub para comparar", `La huella de tu archivo es ${huella}. Compárala con el archivo .sha256 de la publicación.`);
       const origen = lista.find((x) => x.assets.some((a) => sha(a) === huella));
       if (!origen)
         return decir("mal", "No coincide con ningún instalador publicado", `No lo ejecutes. Bórralo y descárgalo otra vez desde esta página. Su huella es ${huella}.`);
-      const formato = archivo.name.toLowerCase().endsWith(".msi") ? "MSI" : "EXE";
-      if (origen.version === actual.version)
+      const formato = archivo.name.split(".").pop().toUpperCase();
+      const reciente = origen.mac ? mac : actual;
+      if (origen.version === reciente.version)
         return decir("bien", `Es el ${formato} original de Watuy ${origen.version}`, "La huella SHA-256 coincide con la publicada.");
-      decir("ojo", `Es el ${formato} original de Watuy ${origen.version}, una versión anterior`, `La más reciente es la ${actual.version}.`);
+      decir("ojo", `Es el ${formato} original de Watuy ${origen.version}, una versión anterior`, `La más reciente es la ${reciente.version}.`);
     } catch {
-      decir("ojo", "No se pudo leer el archivo", "Vuelve a elegirlo o usa PowerShell.");
+      decir("ojo", "No se pudo leer el archivo", "Vuelve a elegirlo o usa PowerShell o Terminal.");
     }
   };
   entrada.addEventListener("change", () => {
