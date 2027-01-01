@@ -119,7 +119,7 @@
       if (windows) mostrarVersion(windows.version, windows.fecha);
       for (const sistema of ["mac", "linux"]) {
         if (!actual[sistema]) continue;
-        $(`[data-version-${sistema}]`).textContent = actual[sistema].version;
+        for (const el of todos(`[data-version-${sistema}]`)) el.textContent = actual[sistema].version;
         $(`#fecha-${sistema}`).textContent = `Publicada el ${fecha(actual[sistema].fecha)}`;
       }
       // Linux solo se ofrece cuando hay una publicación «linux-v…».

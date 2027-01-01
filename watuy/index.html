@@ -87,9 +87,9 @@
     <link rel="preload" href="/assets/fonts/funnel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/pixel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/programas.css?v=2" />
-    <link rel="stylesheet" href="/watuy/styles.css?v=5" />
+    <link rel="stylesheet" href="/watuy/styles.css?v=6" />
     <script src="/comun.js?v=1" defer></script>
-    <script src="/watuy/app.js?v=5" defer></script>
+    <script src="/watuy/app.js?v=6" defer></script>
     <script src="/pixeles.js?v=2" defer></script>
   </head>
   <body>
@@ -126,14 +126,14 @@
           <div class="bajar">
             <p id="bajar-t">Descargar para</p>
             <div class="sistemas" role="group" aria-labelledby="bajar-t">
-              <a class="boton" data-sistema="windows" data-enlace="exe" aria-label="Descargar para Windows" href="https://github.com/wifituga/watuy-downloads/releases/latest"
-                ><svg class="sello" viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h4v4H0zM5 0h4v4H5zM0 5h4v4H0zM5 5h4v4H5z"/></svg>Windows</a
+              <a class="boton" data-sistema="windows" data-enlace="exe" href="https://github.com/wifituga/watuy-downloads/releases/latest"
+                ><svg class="sello" viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h4v4H0zM5 0h4v4H5zM0 5h4v4H0zM5 5h4v4H5z"/></svg><span><span class="solo-lector">Descargar para </span>Windows</span><small data-version></small></a
               >
-              <a class="boton boton-claro" data-sistema="mac" data-enlace="dmg" aria-label="Descargar para Mac" href="https://github.com/wifituga/watuy-downloads/releases"
-                ><svg class="sello" viewBox="0 0 9 10" aria-hidden="true"><path d="M6 0h2v1H6zM5 1h2v1H5zM1 3h3v1H1zM5 3h3v1H5zM0 4h8v1H0zM0 5h7v1H0zM0 6h7v1H0zM0 7h8v1H0zM1 8h7v1H1zM2 9h2v1H2zM5 9h2v1H5z"/></svg>Mac</a
+              <a class="boton boton-claro" data-sistema="mac" data-enlace="dmg" href="https://github.com/wifituga/watuy-downloads/releases"
+                ><svg class="sello" viewBox="0 0 9 10" aria-hidden="true"><path d="M6 0h2v1H6zM5 1h2v1H5zM1 3h3v1H1zM5 3h3v1H5zM0 4h8v1H0zM0 5h7v1H0zM0 6h7v1H0zM0 7h8v1H0zM1 8h7v1H1zM2 9h2v1H2zM5 9h2v1H5z"/></svg><span><span class="solo-lector">Descargar para </span>Mac</span><small data-version-mac></small></a
               >
-              <a class="boton boton-claro" data-sistema="linux" hidden data-enlace="deb" aria-label="Descargar para Linux" href="https://github.com/wifituga/watuy-downloads/releases"
-                ><svg class="sello" viewBox="0 0 9 8" aria-hidden="true"><path d="M0 0h2v2H0zM2 2h2v2H2zM0 4h2v2H0zM5 6h4v2H5z"/></svg>Linux</a
+              <a class="boton boton-claro" data-sistema="linux" hidden data-enlace="deb" href="https://github.com/wifituga/watuy-downloads/releases"
+                ><svg class="sello" viewBox="0 0 9 8" aria-hidden="true"><path d="M0 0h2v2H0zM2 2h2v2H2zM0 4h2v2H0zM5 6h4v2H5z"/></svg><span><span class="solo-lector">Descargar para </span>Linux</span><small data-version-linux></small></a
               >
             </div>
           </div>
@@ -373,7 +373,8 @@
         <div class="paquetes">
           <article id="windows" aria-labelledby="windows-t">
             <div>
-              <h3 id="windows-t"><svg class="sello" viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h4v4H0zM5 0h4v4H5zM0 5h4v4H0zM5 5h4v4H5z"/></svg>Windows <span data-version></span></h3>
+              <h3 id="windows-t"><svg class="sello" viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h4v4H0zM5 0h4v4H5zM0 5h4v4H0zM5 5h4v4H5z"/></svg>Windows</h3>
+              <p class="version">Versión <span data-version>más reciente</span></p>
               <p class="fecha" id="fecha">Última versión publicada</p>
             </div>
             <p>Windows 10 y 11 de 64 bits. Avisa cuando hay una versión nueva.</p>
@@ -416,7 +417,8 @@
           </article>
           <article id="mac" aria-labelledby="mac-t">
             <div>
-              <h3 id="mac-t"><svg class="sello" viewBox="0 0 9 10" aria-hidden="true"><path d="M6 0h2v1H6zM5 1h2v1H5zM1 3h3v1H1zM5 3h3v1H5zM0 4h8v1H0zM0 5h7v1H0zM0 6h7v1H0zM0 7h8v1H0zM1 8h7v1H1zM2 9h2v1H2zM5 9h2v1H5z"/></svg>Mac <span data-version-mac></span></h3>
+              <h3 id="mac-t"><svg class="sello" viewBox="0 0 9 10" aria-hidden="true"><path d="M6 0h2v1H6zM5 1h2v1H5zM1 3h3v1H1zM5 3h3v1H5zM0 4h8v1H0zM0 5h7v1H0zM0 6h7v1H0zM0 7h8v1H0zM1 8h7v1H1zM2 9h2v1H2zM5 9h2v1H5z"/></svg>Mac</h3>
+              <p class="version">Versión <span data-version-mac>más reciente</span></p>
               <p class="fecha" id="fecha-mac">Última versión publicada</p>
             </div>
             <p>Procesador de Apple (M1 o posterior) y macOS 15.4 o posterior. Las versiones nuevas se descargan aquí.</p>
@@ -447,7 +449,8 @@
           </article>
           <article id="linux" data-solo="linux" hidden aria-labelledby="linux-t">
             <div>
-              <h3 id="linux-t"><svg class="sello" viewBox="0 0 9 8" aria-hidden="true"><path d="M0 0h2v2H0zM2 2h2v2H2zM0 4h2v2H0zM5 6h4v2H5z"/></svg>Linux <span data-version-linux></span></h3>
+              <h3 id="linux-t"><svg class="sello" viewBox="0 0 9 8" aria-hidden="true"><path d="M0 0h2v2H0zM2 2h2v2H2zM0 4h2v2H0zM5 6h4v2H5z"/></svg>Linux</h3>
+              <p class="version">Versión <span data-version-linux>más reciente</span></p>
               <p class="fecha" id="fecha-linux">Última versión publicada</p>
             </div>
             <p>Ubuntu 22.04 o posterior, Debian 12 o posterior y Kali, de 64 bits. Las versiones nuevas se descargan aquí.</p>

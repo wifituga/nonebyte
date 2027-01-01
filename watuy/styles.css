@@ -63,14 +63,17 @@ td.h1, td.h2 { padding-left: 6px; }
 .sello { flex: none; height: 0.95em; fill: currentColor; shape-rendering: crispEdges; }
 .bajar { margin-top: 20px; }
 .sistemas { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 8px; margin-top: 8px; }
-.sistemas .boton { flex-direction: column; gap: 7px; min-height: 78px; padding: 10px 8px; line-height: 1.2; }
+.sistemas .boton { flex-direction: column; gap: 6px; min-height: 100px; padding: 10px 8px; line-height: 1.2; }
 .sistemas .sello { height: 22px; }
+.sistemas small { min-height: 1.1em; font: 500 18px/1.1 var(--pixel); letter-spacing: -0.03em; }
 [hidden] { display: none !important; }
 
 .paquetes { grid-template: repeat(5, auto) / none; grid-auto-columns: 1fr; grid-auto-flow: column; }
 .paquetes article { display: grid; grid-row: span 5; grid-template-rows: subgrid; gap: 0; align-items: start; scroll-margin-top: 90px; }
 .paquetes h3 { display: flex; align-items: center; gap: 0.3em; }
-.paquetes h3 + .fecha { margin: 2px 0 0; font-size: 1rem; }
+.paquetes h3 + .version { margin: 8px 0 0; font-size: 1.2rem; line-height: 1.3; }
+.version span { font-family: var(--pixel); font-weight: 500; letter-spacing: -0.03em; }
+.paquetes .fecha { font-size: 1rem; }
 .paquetes article > p { margin: 14px 0 20px; }
 .paquetes article > .boton { justify-self: stretch; }
 .peso p + p { margin-top: 4px; }
